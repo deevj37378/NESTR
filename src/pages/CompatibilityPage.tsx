@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { profileService, type ProfileRow, type LifestyleRow } from '../services/profileService';
+import DemoTag from '../components/common/DemoTag';
 import { matchingService } from '../services/matchingService';
 
 export const CompatibilityPage: React.FC = () => {
@@ -78,7 +79,7 @@ export const CompatibilityPage: React.FC = () => {
         </div>
         <h2 className="text-2xl font-bold font-serif text-[#1C221F] tracking-[-0.03em] leading-[1.04] text-balance">Resident Profile Not Found</h2>
         <p className="text-xs sm:text-sm text-[#858C87] max-w-sm mt-2 mb-6 leading-relaxed font-sans tracking-apple-body">
-          The requested resident profile could not be retrieved from the database. NESTR only evaluates real registered profiles.
+          The requested resident profile could not be retrieved from the database. TrueNest only evaluates real registered profiles.
         </p>
         <Link
           to="/discover"
@@ -220,6 +221,7 @@ export const CompatibilityPage: React.FC = () => {
                   <Zap className="w-3.5 h-3.5 text-[#345348]" strokeWidth={1.65} />
                   <span>Deterministic 7-Point Algorithm</span>
                 </div>
+                <DemoTag profileId={targetProfile.id} className="ml-2 align-middle" />
                 <h1 className="text-2xl sm:text-3xl font-serif text-[#1C221F] tracking-[-0.03em] leading-[1.04] text-balance">
                   Lifestyle Compatibility Breakdown
                 </h1>

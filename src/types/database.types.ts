@@ -1,5 +1,5 @@
 /**
- * NESTR 8.0 — Supabase PostgreSQL Database Type Definitions
+ * TrueNest 8.0 — Supabase PostgreSQL Database Type Definitions
  * Complete schema definition for 13 public tables matching supabase/migrations/20261114000000_nestr_schema.sql
  */
 
@@ -1044,6 +1044,14 @@ export interface Database {
       };
     };
     Functions: {
+      start_conversation: {
+        Args: { p_partner_id: string };
+        Returns: string;
+      };
+      block_user: {
+        Args: { p_partner_id: string };
+        Returns: undefined;
+      };
       get_unread_total: {
         Args: Record<string, never>;
         Returns: number;
